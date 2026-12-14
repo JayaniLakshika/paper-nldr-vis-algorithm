@@ -3,10 +3,11 @@ library(uwot)
 library(dplyr)
 library(ggplot2)
 library(quollr)
-set.seed(20240110)
 
-n_neighbors <- 6
-min_dist <- 0.85
+n_neighbors <- 6 # 30, 5, 5
+min_dist <- 0.85 # 0.3, 0.8, 0.01
+
+set.seed(20240110)
 
 ## Select PCs
 training_data_pbmc <- read_rds("data/pbmc3k/pbmc_pca_50.rds")
@@ -30,6 +31,11 @@ names(umap_pbmc)[1:(ncol(umap_pbmc))] <- paste0(rep("emb",(ncol(umap_pbmc))), 1:
 
 umap_pbmc <- umap_pbmc |>
   mutate(ID = 1:NROW(umap_pbmc))
+
+## Plot layout
+ggplot(umap_pbmc, aes(x=emb1, y=emb2)) + 
+  geom_point() + 
+  theme(aspect.ratio = 1)
 
 ## Run only once
 write_rds(umap_pbmc, file = paste0("data/pbmc3k/pbmc_umap_", n_neighbors, "_min_dist_", min_dist, ".rds"))
