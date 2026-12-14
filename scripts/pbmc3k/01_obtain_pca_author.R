@@ -4,14 +4,24 @@ library(ggplot2)
 library(ggpubr)
 library(tidyverse)
 library(scales)
+# remotes::install_github("satijalab/seurat-data")
+library(SeuratData)
+
+SeuratData::InstallData("pbmc3k")
+data("pbmc3k.final", package = "pbmc3k.SeuratData")
+pbmc3k.final <- UpdateSeuratObject(pbmc3k.final)
+write_rds(pbmc3k.final, file="data/pbmc3k/pbmc3k_final.rds")
+
+# is saved, then
+pbmc <- read_rds("data/pbmc3k/pbmc3k_final.rds")
 
 #################################
+# Layout from the original paper
 load("data/pbmc3k/pbmc3k_clustering_UMAP.RData")
 pbmc_umap <- umap.list$Festem@cell.embeddings |>
   tibble::as_tibble() |>
   mutate(cell_label = as.character(label.list$Festem)) |>
   rename(c("UMAP1" = "UMAP_1", "UMAP2" = "UMAP_2"))
-
 
 #write_rds(pbmc_umap, "data/pbmc/pbmc_3k_festem/pbmc_umap.rds")
 
@@ -38,8 +48,6 @@ for (i in 1:length(rw_names)) {
 #   cbind(umap,cluster = cluster)
 # }
 load("data/pbmc3k/pbmc3k_hvggenes.RData")
-pbmc <- readRDS("data/pbmc3k/pbmc3k_final.rds")
-pbmc <- UpdateSeuratObject(pbmc)
 # ref <- pbmc@active.ident
 # names_fac <- names(pbmc@active.ident)
 #

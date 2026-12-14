@@ -1,6 +1,7 @@
 library(dplyr)
 library(tibble)
 library(readr)
+library(ggplot2)
 library(conflicted)
 
 library(Rtsne)
@@ -35,12 +36,24 @@ tSNE_fit <- data |>
   Rtsne::Rtsne(perplexity = perplexity,
                pca = FALSE)
 
+## Plot objective
+dtsne <- tibble(x = 1:length(tSNE_fit$itercosts),
+                y = tSNE_fit$itercosts)
+ggplot(dtsne, aes(x=x, y=y)) +
+  geom_point() +
+  geom_line()
+
 ## Loss function value
 tail(tSNE_fit$itercosts, 1)
 
 tSNE_data <- tSNE_fit$Y |>
   tibble::as_tibble(.name_repair = "unique")
 names(tSNE_data) <- c("tSNE1", "tSNE2")
+
+## Plot layout
+ggplot(tSNE_data, aes(x=tSNE1, y=tSNE2)) +
+  geom_point() +
+  theme(aspect.ratio = 1)
 
 write_rds(tSNE_data, file = paste0("data/two_nonlinear/two_non_linear_diff_shaped_close_clusters_tsne_perplexity_", perplexity, ".rds"))
 
@@ -52,9 +65,24 @@ tSNE_fit <- data |>
   Rtsne::Rtsne(perplexity = perplexity,
                pca = FALSE)
 
+## Plot objective
+dtsne <- tibble(x = 1:length(tSNE_fit$itercosts),
+                y = tSNE_fit$itercosts)
+ggplot(dtsne, aes(x=x, y=y)) +
+  geom_point() +
+  geom_line()
+
+## Loss function value
+tail(tSNE_fit$itercosts, 1)
+
 tSNE_data <- tSNE_fit$Y |>
   tibble::as_tibble(.name_repair = "unique")
 names(tSNE_data) <- c("tSNE1", "tSNE2")
+
+## Plot layout
+ggplot(tSNE_data, aes(x=tSNE1, y=tSNE2)) +
+  geom_point() +
+  theme(aspect.ratio = 1)
 
 write_rds(tSNE_data, file = paste0("data/two_nonlinear/two_non_linear_diff_shaped_close_clusters_tsne_perplexity_", perplexity, ".rds"))
 

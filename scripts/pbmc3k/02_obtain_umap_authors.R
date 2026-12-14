@@ -1,5 +1,5 @@
 library(readr)
-library(uwot)
+library(uwot) # In two_nonlinear it uses library(umap)
 library(dplyr)
 set.seed(20240110)
 
